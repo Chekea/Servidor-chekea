@@ -1,4 +1,4 @@
-const {
+import {
   ref,
   get,
   query,
@@ -14,10 +14,9 @@ const {
   limitToFirst,
   equalTo,
   push,
-} = require("firebase/database");
-
+} from "firebase/database"
 // Pass the initialized database and storage as arguments
- const writeData = async (database, path, data) => {
+export const writeData = async (database, path, data) => {
   console.log("Entering writeData with path:", path);
 
   try {
@@ -45,7 +44,7 @@ const {
 };
 
 // Pass the initialized database and storage as arguments
- const writeDataFavoritos = async (database, path, data, path1) => {
+export const writeDataFavoritos = async (database, path, data, path1) => {
   console.log("Entering writeDataFavoritos with path:", path);
 
   try {
@@ -81,7 +80,7 @@ const {
   }
 };
 
- const readData = async (database, path) => {
+export const readData = async (database, path) => {
   console.log("Entering readData with path:", path);
   try {
     const snapshot = await get(ref(database, path));
@@ -98,7 +97,7 @@ const {
   }
 };
 
- const readDataPrecio = async (
+export const readDataPrecio = async (
   database,
   path,
   childKey = null, // Query key (e.g., 'Titulo')
@@ -163,7 +162,7 @@ const {
   }
 };
 
- const readDataWithLimit = async (
+ export const readDataWithLimit = async (
   database,
   path,
   lastId,
@@ -217,7 +216,7 @@ const {
     throw error; // Rethrow to handle at a higher level if needed
   }
 };
- const readDataSearch = async (
+ export const readDataSearch = async (
   database,
   path,
   childKey,
@@ -298,7 +297,7 @@ const {
   }
 };
 
- const readDataWithFiltering = async (
+export const readDataWithFiltering = async (
   database,
   path,
   lastId,
@@ -380,7 +379,7 @@ const {
   }
 };
 
- const updateData = async (database, path, updates) => {
+export const updateData = async (database, path, updates) => {
   console.log("Entering updateData with updates:", updates);
   try {
     await update(ref(database, path), updates); // Apply updates to the database
@@ -391,7 +390,7 @@ const {
   }
 };
 
- const deleteData = async (database, path) => {
+export const deleteData = async (database, path) => {
   console.log("Entering deleteData with path:", path);
   try {
     await remove(ref(database, path));
@@ -404,7 +403,7 @@ const {
 
 const getCurrentTimestamp = () => Date.now();
 
- const subirCompra = async (
+ export const subirCompra = async (
   database,
   productos,
   valStatic,
@@ -482,7 +481,7 @@ const getCurrentTimestamp = () => Date.now();
   }
 };
 
- const readDataPutnt = async (
+ export const readDataPutnt = async (
   database,
   path,
   categoryKey,
@@ -540,7 +539,7 @@ const getCurrentTimestamp = () => Date.now();
   }
 };
 
-const calculateScore = (item, PESO_FAVORITOS) => {
+ const calculateScore = (item, PESO_FAVORITOS) => {
   // console.log(
   //   Object.keys(item.Visitas).length,
   //   Object.keys(item.Favoritos).length

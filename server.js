@@ -1,7 +1,6 @@
-const express = require("express");
-const cors = require("cors");
-const path = require("path");
-const {
+import express from "express";
+import cors from "cors";
+import {
   writeData,
   readData,
   updateData,
@@ -13,11 +12,11 @@ const {
   writeDataFavoritos,
   subirCompra,
   readDataPutnt,
-} = require("./firebase/firebaseLogics");
-const { initializeFirebase } = require("./firebaseAdmin");
-const { analizar } = require("./firebase/ayuda");
-const { get, push, ref, remove, update } = require("firebase/database");
-
+} from "./firebase/firebaseLogics.js";
+import { initializeFirebase } from "./firebaseAdmin.js";
+import { analizar } from "./firebase/ayuda.js";
+import { get, push, ref, remove, update } from "firebase/database";
+import path from "path";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
