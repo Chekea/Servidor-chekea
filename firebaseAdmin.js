@@ -1,9 +1,11 @@
 // firebaseAdmin.js
+const admin = require("firebase-admin");
+const { readFile } = require("fs/promises");
+const dotenv = require("dotenv");
+const { parse } = require("path");
 
-import admin from "firebase-admin";
-import { readFile } from "fs/promises";
-import dotenv from "dotenv";
-import { parse } from "path";
+// Initialize dotenv to load environment variables
+
 dotenv.config();
 
 let database;
@@ -45,4 +47,4 @@ async function initializeFirebase() {
   }
 }
 
-export { initializeFirebase, database, storage, admin };
+ { initializeFirebase, database, storage, admin };
