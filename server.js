@@ -352,16 +352,13 @@ app.use(express.json());
     });
     app.get("/notification", async (req, res) => {
     try {
-        const { paths, titulo, texto } = req.query; // Extract query parameters
+        const { token, titulo, texto } = req.query; // Extract query parameters
 
-        if (!paths || !titulo || !texto) {
+        if (!token || !titulo || !texto) {
             return res.status(400).json({ error: "Missing required parameters" });
         }
 
-        const { token } = await readData(database, paths); // Retrieve token
-        if (!token) {
-            return res.status(404).json({ error: "Token not found" });
-        }
+        
 
         await sendNotification(token, titulo, texto); // Ensure this function is awaited if async
 
