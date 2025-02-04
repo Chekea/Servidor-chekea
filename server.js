@@ -351,26 +351,27 @@ app.use(express.json());
       }
     });
     app.get("/notification", async (req, res) => {
-      const { paths, titulo, texto } = req.query; // Extract 'paths' from the request body
+    try {
+        const { paths, titulo, texto } = req.query; // Extract query parameters
 
-      try {
-        // Start a transaction or batch operation if using Firebase
-        // Using a simple promise structure for sequential delete operations.
-        const { token } = await readData(database, paths); // Adjust this if necessary
-        console.log(token, "data");
-        sendNotification(token, titulo, texto);
-        // await enviarnotificacion(
-        //   '5fpStackDQaRj0wH4o8zS7tgnJV2',// usuario del sistema
-        //   'Nuevo Pedido',
-        //   'Verifique y contacte al solicitante',
-        // );
-        res.status(200).send("Data deleted successfully.");
-      } catch (error) {
-        console.error("Error deleting data:", error);
-        // If any error occurs, respond with an error status and message
+        if (!paths || !titulo || !texto) {
+            return res.status(400).json({ error: "Missing required parameters" });
+        }
+
+        const { token } = await readData(database, paths); // Retrieve token
+        if (!token) {
+            return res.status(404).json({ error: "Token not found" });
+        }
+
+        await sendNotification(token, titulo, texto); // Ensure this function is awaited if async
+
+        res.status(200).send("Notification sent successfully.");
+    } catch (error) {
+        console.error("Error sending notification:", error);
         res.status(500).json({ error: "Error sending notification data" });
-      }
-    });
+    }
+});
+
     const sendNotification = async (
       token,
       title,
