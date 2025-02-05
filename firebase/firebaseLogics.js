@@ -1,84 +1,25 @@
 import {
   ref,
   get,
-  query,
-  orderByChild,
-  startAfter,
-  limitToLast,
-  startAt,
-  endAt,
   set,
-  remove,
   update,
-  orderByKey,
-  limitToFirst,
-  equalTo,
   push,
 } from "firebase/database"
-// Pass the initialized database and storage as arguments
-export const writeData = async (database, path, data) => {
-  console.log("Entering writeData with path:", path);
 
+
+
+export const updateData = async (database, path, updates) => {
+  console.log("Entering updateData with updates:", updates);
   try {
-    // for (let i = 1; i <= 15; i++) {
-    // }
-    // Generate a unique ID using push
-    const newRef = push(ref(database, path));
-
-    // Add the unique ID to the data under the 'Codigo' key
-    const dataWithCodigo = {
-      ...data,
-      Codigo: newRef.key, // Store the unique ID under 'Codigo'
-    };
-
-    // Set the data at the generated unique ID
-    await set(newRef, dataWithCodigo);
-
-    console.log("Data written successfully with Codigo:", newRef.key); // Log the unique ID key
-
-    // Return the Codigo to the caller
+    await update(ref(database, path), updates); // Apply updates to the database
+    console.log("Data updated successfully with updates:", updates);
   } catch (error) {
-    console.error(`Error writing data to path ${path}:`, error);
+    console.error(`Error updating data:`, error.message);
     throw error; // Rethrow to handle at a higher level if needed
   }
 };
 
-// Pass the initialized database and storage as arguments
-export const writeDataFavoritos = async (database, path, data, path1) => {
-  console.log("Entering writeDataFavoritos with path:", path);
 
-  try {
-    // Generate a unique ID using push
-    const newRef = push(ref(database, path));
-
-    // Add the unique ID to the data under the 'Codigo' key
-    const dataWithCodigo = {
-      ...data,
-      Codigo: newRef.key, // Store the unique ID under 'Codigo'
-    };
-
-    // Write data to the user's favorites path
-    await set(newRef, dataWithCodigo);
-
-    console.log("Data written successfully with Codigo:", newRef.key);
-
-    // Update the product's favorites with the user's ID
-    const productFavRef = ref(database, path1);
-
-    await set(productFavRef, { Codigo: newRef.key });
-
-    console.log("Product favorites updated successfully");
-
-    // Return the Codigo to the caller
-    return newRef.key;
-  } catch (error) {
-    console.error(`Error in writeDataFavoritos:`, error);
-
-    // Handle the error by showing a dialog
-
-    throw error; // Rethrow the error to propagate it if needed
-  }
-};
 
 export const readData = async (database, path) => {
   console.log("Entering readData with path:", path);

@@ -1,17 +1,9 @@
 import express from "express";
 import cors from "cors";
 import {
-  writeData,
   readData,
   updateData,
-  deleteData,
-  readDataWithLimit,
-  readDataSearch,
-  readDataWithFiltering,
-  readDataPrecio,
-  writeDataFavoritos,
   subirCompra,
-  readDataPutnt,
 } from "./firebase/firebaseLogics.js";
 import { initializeFirebase } from "./firebaseAdmin.js";
 import { analizar } from "./firebase/ayuda.js";
@@ -94,6 +86,10 @@ app.use(express.json());
           .json({ message: "Internal server error", error: error.message });
       }
     });
+    app.get("/levantar", (req, res) => {
+  res.status(200).send("Server is awake!");
+});
+
 
     
     app.get("/notification", async (req, res) => {
