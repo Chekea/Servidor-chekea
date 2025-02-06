@@ -46,7 +46,7 @@ const getCurrentTimestamp = () => Date.now();
   productos,
   valStatic,
   path,
-  img,
+  id,
   path1,
   storage
 ) => {
@@ -73,7 +73,8 @@ const getCurrentTimestamp = () => Date.now();
       comprasArray,
       valStatic,
       path,
-      path1
+      path1,
+      id
     );
     return result; // Propagate the response
   } catch (error) {
@@ -87,12 +88,12 @@ const getCurrentTimestamp = () => Date.now();
   comprasArray,
   statico,
   path,
-  path1
+  path1,id
 ) => {
   try {
     const newRef = push(ref(database, path));
     statico.Codigo = newRef.key;
-    statico.CompraId = getCurrentTimestamp();
+    statico.CompraId = id;
 
     // Set the data at the new reference
     await set(newRef, statico);

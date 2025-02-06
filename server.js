@@ -31,7 +31,7 @@ app.use(express.json());
 
     // Define routes after Firebase is initialized
     app.post("/Comprar", async (req, res) => {
-      const { path, data, val, img, path1 } = req.body;
+      const { path, data, val, id, path1 } = req.body;
       console.log(`Writing data to path: ${path}`);
       try {
         const result = await subirCompra(
@@ -39,7 +39,7 @@ app.use(express.json());
           data,
           val,
           path,
-          img,
+          id,
           path1,
           storage
         );
