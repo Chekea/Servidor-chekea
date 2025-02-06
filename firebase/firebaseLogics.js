@@ -108,7 +108,7 @@ const getCurrentTimestamp = () => Date.now();
     //activar maxana
     await Promise.all(
       comprasArray.map(async (item) => {
-        updateData(database, `${path1}/${item.id}`, { id: newRef.key });
+        await updateData(database, `${path1}/${item.id}`, { id: newRef.key });
       })
     );
 
