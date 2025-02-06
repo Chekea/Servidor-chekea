@@ -87,6 +87,7 @@ app.use(express.json());
       }
     });
     app.get("/levantar", (req, res) => {
+      console.log('abierto')
   res.status(200).send("Server is awake!");
 });
 
